@@ -1,0 +1,15 @@
+Conure is a small, native web browser built on Android System WebView.
+
+<b>Features</b>
+<ul>
+<li>Start page with search, shortcuts, bookmarks and recent sites</li>
+<li>Tabs, private tabs and recently closed tabs</li>
+<li>Conure Shield: domain-based ad, tracker and deceptive-site blocking</li>
+<li>Brave Search, Google, DuckDuckGo or a custom search engine</li>
+<li>Bookmarks, history and downloads</li>
+<li>Light and dark themes, HTTPS-only mode, cookie and permission controls</li>
+</ul>
+
+No Conure ads, analytics or accounts. Filter list updates are downloaded only with your consent.
+
+Blocking cannot catch every ad or tracker, and private tabs do not make you anonymous.

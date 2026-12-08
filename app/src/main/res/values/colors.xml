@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#F6F5F1</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_alt">#ECEBE5</color>
+    <color name="text">#0F1F1B</color>
+    <color name="text_muted">#626D68</color>
+    <color name="accent">#0B8A6A</color>
+    <color name="on_accent">#FFFFFF</color>
+    <color name="outline">#DDDCD5</color>
+    <color name="gold">#FFB020</color>
+    <color name="danger">#B3261E</color>
+    <color name="private_bg">#1C1630</color>
+    <color name="private_surface">#2C2347</color>
+    <color name="private_text">#EDE8FF</color>
+    <color name="ink">#0F1F1B</color>
+    <color name="mint">#35C79E</color>
+</resources>

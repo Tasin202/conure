@@ -1,0 +1,1 @@
+Small, private-minded web browser with built-in ad and tracker blocking

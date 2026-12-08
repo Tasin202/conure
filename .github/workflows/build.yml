@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -17,15 +17,19 @@ jobs:
       - name: Check out the repository
         uses: actions/checkout@v7
 
-      - name: Unzip project.zip
+      - name: Unpack project.zip into the repository
         run: |
-          if [ ! -f project.zip ]; then
-            echo "::error::project.zip was not found at the top level of the repository."
-            exit 1
+          if [ -f project.zip ]; then
+            unzip -oq project.zip
+            rm project.zip
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Unpack project source"
+            git push
           fi
-          unzip -q project.zip -d build-src
-          if [ ! -f build-src/settings.gradle.kts ]; then
-            echo "::error::project.zip does not contain the Conure project at its top level."
+          if [ ! -f settings.gradle.kts ]; then
+            echo "::error::No source found. Upload project.zip to the top level of the repository."
             exit 1
           fi
 
@@ -40,15 +44,14 @@ jobs:
         with:
           packages: 'platform-tools platforms;android-36 build-tools;35.0.0'
 
-      - name: Run unit tests and build the debug APK
-        working-directory: build-src
+      - name: Run tests and build
         run: |
           chmod +x gradlew
-          ./gradlew testDebugUnitTest assembleDebug --no-daemon --stacktrace
+          ./gradlew testDebugUnitTest assembleDebug assembleRelease --no-daemon --stacktrace
 
       - name: Upload the APK
         uses: actions/upload-artifact@v7
         with:
           name: conure-debug-apk
-          path: build-src/app/build/outputs/apk/debug/app-debug.apk
+          path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
